@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alana Estética</title>
+
+  <!-- Fontes e ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom, #ffe6f0 0%, #fff0f5 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background-color: #f7a8c6;
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header img {
+      height: 200px;
+      width: auto;
+      border-radius: 50%;
+      transition: 0.3s;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+      header img {
+        height: 70px;
+      }
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: #ffe6f0;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffe6f0;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== Seção Hero ===== */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards;
+      animation-delay: 0.3s;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #e91e63;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 50px 20px;
+    }
+
+    /* ===== Seção Serviços ===== */
+    .servicos {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .servico-card {
+      background-color: #fff0f5;
+      border-radius: 20px;
+      padding: 25px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.4s, box-shadow 0.4s, opacity 0.8s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .servico-card i {
+      font-size: 2.5rem;
+      color: #e91e63;
+      margin-bottom: 15px;
+      transition: transform 0.3s;
+    }
+
+    .servico-card h3 {
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+
+    .servico-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .servico-card a.button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #e91e63;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .servico-card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .servico-card:hover i {
+      transform: scale(1.2);
+    }
+
+    .servico-card a.button:hover {
+      background-color: #ff6699;
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .servico-card {
+        width: 80%;
+      }
+    }
+
+    /* ===== Seção Sobre (História) ===== */
+    .historia {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      background-color: #fff0f5;
+      border-radius: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .historia img {
+      width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .historia-text {
+      max-width: 500px;
+    }
+
+    .historia-text h2 {
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .historia {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .historia img {
+        width: 80%;
+      }
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #f7a8c6;
+      color: white;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .social {
+      margin-top: 15px;
+    }
+
+    .social a {
+      color: white;
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    .social a:hover {
+      color: #ffe6f0;
+      transform: scale(1.2);
+    }
+
+    /* ===== Animações ===== */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <img src="imagens/logo-alana.png.png" alt="Logo Alana Estética">
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="inicio">
+    <h1>Bem-vinda à Alana Estética 💖</h1>
+    <p>Cuidar de você é nossa missão. Explore nossos serviços e descubra um novo padrão de bem-estar e beleza.</p>
+  </section>
+
+  <!-- ===== Seção Serviços ===== -->
+  <section id="servicos">
+    <h2 style="text-align:center; color:#e91e63; margin-bottom:40px;">Nossos Serviços</h2>
+    <div class="servicos">
+      <div class="servico-card">
+        <i class="fas fa-spa"></i>
+        <h3>Massagem Relaxante</h3>
+        <p>Alivie o estresse e recupere sua energia com nossas massagens profissionais.</p>
+        <a href="https://wa.me/41987518221?text=Olá,%20quero%20agendar%20uma%20massagem%20relaxante" target="_blank" class="button">Agendar</a>
+      </div>
+      <div class="servico-card">
+        <i class="fas fa-magic"></i>
+        <h3>Tratamentos Faciais</h3>
+        <p>Cuidados personalizados para uma pele saudável, jovem e radiante.</p>
+        <a href="https://wa.me/41987518221?text=Olá,%20quero%20agendar%20um%20tratamento%20facial" target="_blank" class="button">Agendar</a>
+      </div>
+      <div class="servico-card">
+        <i class="fas fa-cut"></i>
+        <h3>Design de Sobrancelhas</h3>
+        <p>Realce sua beleza natural com um design de sobrancelhas perfeito.</p>
+        <a href="https://wa.me/41987518221?text=Olá,%20quero%20agendar%20um%20design%20de%20sobrancelhas" target="_blank" class="button">Agendar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Seção Sobre (História) ===== -->
+  <section id="sobre">
+    <div class="historia">
+      <img src="imagens/alana.jpg.jpg" alt="Alana Estética">
+      <div class="historia-text">
+        <h2>História</h2>
+        <p>
+          A Alana Estética nasceu do amor pelo cuidado e pela autoestima. Nossa missão é oferecer experiências únicas que unem beleza, bem-estar e confiança.
+          Cada detalhe do nosso espaço foi criado para que você se sinta acolhida, valorizada e ainda mais linda.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer id="contato">
+    © 2025 Alana Estética — Todos os direitos reservados <br>
+    <a href="#contato">Entre em contato</a>
+    <div class="social">
+      <a href="https://wa.me/41987518221" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/alana_moraes1606?igsh=cjE3NjJiNXRyZWNv" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <!-- ===== Script para animação ao scroll ===== -->
+  <script>
+    const elementosAnimar = document.querySelectorAll('.historia, .servico-card');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.3 });
+
+    elementosAnimar.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
